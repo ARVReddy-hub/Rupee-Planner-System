@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rupee Planner System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Rupee Planner System <span>— Monthly Dashboard</span></h1>
+    <label>Month:
+      <input type="month" id="month" />
+    </label>
+  </header>
+
+  <section class="summary">
+    <div class="card"><h3>Total Income</h3><p id="totalIncome">₹0</p></div>
+    <div class="card"><h3>Total Expenses</h3><p id="totalExpenses">₹0</p></div>
+    <div class="card"><h3>Remaining Balance</h3><p id="balance">₹0</p></div>
+    <div class="card"><h3>Savings Rate</h3><p id="savingsRate">0%</p></div>
+  </section>
+
+  <main class="forms">
+    <form id="incomeForm">
+      <h2>Add Income</h2>
+      <input id="incomeSource" placeholder="Source (e.g. Salary)" />
+      <input id="incomeAmount" type="number" step="0.01" placeholder="Amount (₹)" />
+      <input id="incomeDate" type="date" />
+      <button type="submit">Add Income</button>
+      <p class="error" id="incomeError"></p>
+    </form>
+
+    <form id="budgetForm">
+      <h2>Set Category Budget</h2>
+      <input id="budgetCategory" placeholder="Category (e.g. Groceries)" />
+      <input id="budgetLimit" type="number" step="0.01" placeholder="Limit (₹)" />
+      <button type="submit">Save Budget</button>
+      <p class="error" id="budgetError"></p>
+    </form>
+
+    <form id="expenseForm">
+      <h2>Add Expense</h2>
+      <input id="expenseDesc" placeholder="Description" />
+      <select id="expenseCategory"><option value="">Select category</option></select>
+      <input id="expenseAmount" type="number" step="0.01" placeholder="Amount (₹)" />
+      <input id="expenseDate" type="date" />
+      <button type="submit">Add Expense</button>
+      <p class="error" id="expenseError"></p>
+    </form>
+  </main>
+
+  <section>
+    <h2>Category Utilization</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Budget (₹)</th><th>Spent (₹)</th><th>Utilization</th><th>Status</th></tr></thead>
+      <tbody id="categoryTable"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Transaction Ledger</h2>
+    <div class="actions">
+      <button id="printBtn">Preview / Print</button>
+      <button id="resetBtn" class="danger">Reset All</button>
+    </div>
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount (₹)</th><th></th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
